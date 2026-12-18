@@ -1,16 +1,98 @@
-# React + Vite
+# Review Moderation Platform – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive web application for submitting, tracking, and moderating product reviews. Built using React and Vite, with secure integration to a Spring Boot REST API.
 
-Currently, two official plugins are available:
+## Live Application
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Frontend:** https://review-moderation-frontend.vercel.app/login
+- **Backend API:** https://review-moderation-backend.onrender.com
+- **API Documentation:** https://review-moderation-backend.onrender.com/swagger-ui/index.html
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Authentication
+- User registration and login.
+- JWT-based authentication.
+- Secure token storage and authenticated API requests.
+- Protected routes.
+- Role-based dashboard navigation.
+- Logout functionality.
 
-## Expanding the Oxlint configuration
+### USER Dashboard
+- Create product reviews.
+- Submit reviews for moderation.
+- View personal reviews.
+- Track review statuses.
+- View moderator decision reasons.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### MODERATOR Dashboard
+- View pending reviews.
+- Access the moderation queue.
+- Approve submitted reviews.
+- Reject submitted reviews with a reason.
+- Refresh the moderation queue.
+
+### Review Workflow
+
+```text
+       USER LOGIN
+            |
+            v
+      Create Review
+            |
+            v
+   Submit for Moderation
+            |
+            v
+     PENDING STATUS
+            |
+            v
+    MODERATOR DASHBOARD
+            |
+       /         \
+      v           v
+   APPROVE      REJECT
+      |           |
+      v           v
+  APPROVED     REJECTED
+      \           /
+       \         /
+        v       v
+       USER TRACKS STATUS
+```
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | Frontend UI development |
+| Vite | Development server and build tool |
+| JavaScript | Application logic |
+| React Router DOM | Client-side routing |
+| CSS3 | Styling |
+| Fetch API | Backend communication |
+| JWT | Authentication |
+| Vercel | Frontend deployment |
+
+## Project Structure
+
+```text
+Review-Moderation_Frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── context/
+│   │   └── AuthContext.jsx
+│   ├── pages/
+│   │   ├── Login.jsx
+│   │   ├── Register.jsx
+│   │   ├── UserDashboard.jsx
+│   │   └── ModeratorDashboard.jsx
+│   ├── routes/
+│   │   └── ProtectedRoute.jsx
+│   ├── services/
+│   │   ├── api.js
+│   │   └── authService.js
+│   ├── App.jsx
+│   ├── App
